@@ -26,7 +26,8 @@ jobs:
       - name: Install the selected wheel
         run: |
           python -m pip install --only-binary=:all: --require-hashes -r code/requirements.lock
-          python -m pip install --no-index --no-deps --no-build-isolation ./code/
+          python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/wheels" ./code
+          python -m pip install --only-binary=:all: --no-index --no-deps "$RUNNER_TEMP"/wheels/openxfoundry-*.whl
           python -m pip check
       - name: Verify the installed evaluator
         run: |
