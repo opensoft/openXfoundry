@@ -29,7 +29,32 @@ no commit, and says why where it does not, runs the three neutral validators,
 and prints whatever review authority a wallet register names for this project
 — or says plainly that authority is not wallet-carried here, and continues.
 
-### Parking work for another workstation
+## Offline managed attempts
+
+The first component selection packages the public offline admission and
+evidence evaluator. It does not launch, provision or authorize workloads.
+Use Python 3.12 on Linux and Node.js 22. After the recursive checkout run
+the following from this root.
+
+```sh
+make validate
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: --require-hashes -r code/requirements.lock
+python -m pip install --no-index --no-deps --no-build-isolation ./code
+openxfoundry --all --compare
+openxfoundry --input code/src/openxfoundry/data/cases/C05/permit.input.json --compare
+```
+
+Expect 40 families, 90 variants, 144 steps and zero differences. The
+[implementation guide](code/README.md) describes the installed CLI,
+[feature 001](spec/specs/001-managed-attempts/spec.md) defines acceptance
+and [provenance](code/provenance.json) identifies each imported source.
+The parent selects this assembly through openXmuscle. To restore a prior
+selection, revert the full consuming change, reinitialize recursively and
+validate the restored graph. Use a fresh environment for each selection.
+
+## Parking work for another workstation
 
 Unfinished work moves between machines as a RECORD, not as a folder:
 
